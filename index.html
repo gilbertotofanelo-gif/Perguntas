@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot IA Gratuito (HuggingFace)</title>
+</head>
+<body>
+  <h2>Pergunte algo à IA</h2>
+  <input type="text" id="pergunta" placeholder="Digite sua pergunta..."/>
+  <button onclick="enviarPergunta()">Enviar</button>
+  <div id="resposta" style="margin-top:20px; font-size:18px"></div>
+  <script>
+    async function enviarPergunta() {
+      const texto = document.getElementById('pergunta').value;
+      document.getElementById('resposta').innerText = "Consultando IA...";
+
+      // Endpoint Hugging Face API para modelos públicos de conversa
+      const url = "https://api-inference.huggingface.co/models/facebook/blenderbot-3B";
+      const resposta = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ inputs: texto })
+      }).then(r => r.json());
+
+      document.getElementById('resposta').innerText =
+        resposta.generated_text || "Sem resposta ou limite diário atingido.";
+    }
+  </script>
+</body>
+</html>
